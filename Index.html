@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadulpur Hotels | सादुलपुर के होटल</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1c3d5a;
+    --indigo-deep:#122a3f;
+    --marigold:#e2a53d;
+    --sandstone:#f2e6c9;
+    --maroon:#7a2e2e;
+    --cream:#fbf6e9;
+    --ink:#26221a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Mukta',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+  }
+  .frieze{
+    height:14px;
+    background-image: repeating-linear-gradient(45deg, var(--marigold) 0 7px, var(--indigo) 7px 14px);
+  }
+  header{
+    background:var(--indigo);
+    color:var(--sandstone);
+    text-align:center;
+    padding:44px 20px 34px;
+    position:relative;
+  }
+  header h1{
+    font-family:'Yatra One',cursive;
+    font-size:clamp(2rem,6vw,3.2rem);
+    margin:0 0 6px;
+    color:var(--marigold);
+    letter-spacing:1px;
+  }
+  header p{
+    margin:0;
+    font-size:1.05rem;
+    opacity:0.9;
+  }
+  main{
+    max-width:920px;
+    margin:0 auto;
+    padding:30px 18px 60px;
+  }
+  .section-title{
+    font-family:'Yatra One',cursive;
+    color:var(--indigo);
+    font-size:1.6rem;
+    margin:36px 0 16px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-title::after{
+    content:"";
+    flex:1;
+    height:2px;
+    background:repeating-linear-gradient(90deg, var(--marigold) 0 6px, transparent 6px 12px);
+  }
+  .hotel-card{
+    background:#fff;
+    border:2px solid var(--sandstone);
+    border-radius:10px;
+    padding:20px;
+    margin-bottom:18px;
+    box-shadow:0 2px 0 var(--sandstone);
+  }
+  .hotel-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .hotel-name{
+    font-size:1.25rem;
+    font-weight:700;
+    color:var(--maroon);
+  }
+  .hotel-desc{
+    margin:6px 0 10px;
+    font-size:0.95rem;
+    color:#4a4438;
+  }
+  .stars{
+    color:var(--marigold);
+    font-size:1.1rem;
+    letter-spacing:2px;
+  }
+  .rating-summary{
+    font-size:0.85rem;
+    color:#6b6455;
+  }
+  .review-list{
+    margin-top:12px;
+    border-top:1px dashed var(--sandstone);
+    padding-top:10px;
+  }
+  .review{
+    font-size:0.9rem;
+    margin-bottom:8px;
+    padding-left:10px;
+    border-left:3px solid var(--marigold);
+  }
+  .review b{color:var(--indigo);}
+  button, .btn{
+    background:var(--marigold);
+    color:var(--indigo-deep);
+    border:none;
+    padding:8px 16px;
+    border-radius:6px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:'Mukta',sans-serif;
+    font-size:0.9rem;
+  }
+  button:hover{background:#eab454;}
+  .add-form{
+    display:none;
+    margin-top:12px;
+    background:var(--sandstone);
+    padding:14px;
+    border-radius:8px;
+  }
+  .add-form.open{display:block;}
+  .add-form label{
+    display:block;
+    font-size:0.85rem;
+    font-weight:600;
+    margin:8px 0 3px;
+  }
+  .add-form input, .add-form textarea, .add-form select{
+    width:100%;
+    padding:7px;
+    border-radius:5px;
+    border:1px solid #c9bb92;
+    font-family:'Mukta',sans-serif;
+  }
+  .new-hotel-box{
+    background:var(--indigo);
+    color:var(--sandstone);
+    border-radius:10px;
+    padding:20px;
+  }
+  .new-hotel-box h3{margin-top:0;font-family:'Yatra One',cursive;color:var(--marigold);}
+  .new-hotel-box input, .new-hotel-box textarea{
+    width:100%;
+    padding:8px;
+    margin-top:6px;
+    border-radius:5px;
+    border:none;
+    font-family:'Mukta',sans-serif;
+  }
+  .status{
+    font-size:0.8rem;
+    margin-top:8px;
+    min-height:1em;
+  }
+  footer{
+    text-align:center;
+    padding:20px;
+    font-size:0.8rem;
+    color:#8a8270;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>सादुलपुर</h1>
+  <p>Sadulpur ke Hotels — Reviews aur Ratings ke saath</p>
+</header>
+<div class="frieze"></div>
+
+<main>
+
+  <div class="section-title">होटल सूची</div>
+  <div id="hotelList">Loading...</div>
+
+  <div class="section-title">नया होटल जोड़ें</div>
+  <div class="new-hotel-box">
+    <h3>Apna hotel add karo</h3>
+    <label style="display:block;font-size:0.85rem;margin-bottom:3px;">Hotel ka naam</label>
+    <input id="newHotelName" placeholder="Jaise: Hotel Sadul Palace">
+    <label style="display:block;font-size:0.85rem;margin:8px 0 3px;">Chhota description</label>
+    <textarea id="newHotelDesc" rows="2" placeholder="Jaise: Bus stand ke paas, AC rooms, saaf-suthra"></textarea>
+    <button style="margin-top:10px;" onclick="addHotel()">Hotel Add Karo</button>
+    <div class="status" id="addStatus"></div>
+  </div>
+
+</main>
+
+<div class="frieze"></div>
+<footer>Sadulpur, Rajasthan ke logon ke liye, gaon walon dwara banaya gaya ❤</footer>
+
+<script>
+const HOTELS_KEY = "sadulpur-hotels-list";
+
+const defaultHotels = [
+  {id:"h1", name:"Hotel Sadul Palace", desc:"Bus stand ke paas, AC rooms aur parking available."},
+  {id:"h2", name:"Shekhawati Guest House", desc:"Shaant jagah, saaf kamre, ghar jaisa khana."},
+  {id:"h3", name:"Rajdhani Lodge", desc:"Sasta aur accha, station se paas."}
+];
+
+async function loadHotels(){
+  try{
+    const res = await window.storage.get(HOTELS_KEY, true);
+    return res ? JSON.parse(res.value) : defaultHotels;
+  }catch(e){
+    // key doesn't exist yet, seed it
+    await window.storage.set(HOTELS_KEY, JSON.stringify(defaultHotels), true);
+    return defaultHotels;
+  }
+}
+
+async function saveHotels(list){
+  await window.storage.set(HOTELS_KEY, JSON.stringify(list), true);
+}
+
+async function loadReviews(hotelId){
+  try{
+    const res = await window.storage.get("reviews:"+hotelId, true);
+    return res ? JSON.parse(res.value) : [];
+  }catch(e){
+    return [];
+  }
+}
+
+async function saveReviews(hotelId, reviews){
+  await window.storage.set("reviews:"+hotelId, JSON.stringify(reviews), true);
+}
+
+function starString(avg){
+  const full = Math.round(avg);
+  return "★★★★★".slice(0,full) + "☆☆☆☆☆".slice(0, 5-full);
+}
+
+async function renderHotels(){
+  const listEl = document.getElementById("hotelList");
+  listEl.innerHTML = "Loading...";
+  const hotels = await loadHotels();
+  listEl.innerHTML = "";
+
+  for(const hotel of hotels){
+    const reviews = await loadReviews(hotel.id);
+    const avg = reviews.length ? (reviews.reduce((s,r)=>s+r.rating,0)/reviews.length) : 0;
+
+    const card = document.createElement("div");
+    card.className = "hotel-card";
+    card.innerHTML = `
+      <div class="hotel-top">
+        <div>
+          <div class="hotel-name">${hotel.name}</div>
+          <div class="hotel-desc">${hotel.desc}</div>
+          <div class="stars">${starString(avg)} <span class="rating-summary">(${reviews.length} review${reviews.length!==1?'s':''}${reviews.length? ", avg " + avg.toFixed(1):""})</span></div>
+        </div>
+        <button onclick="toggleForm('${hotel.id}')">Review Likho</button>
+      </div>
+      <div class="add-form" id="form-${hotel.id}">
+        <label>Aapka naam</label>
+        <input id="name-${hotel.id}" placeholder="Naam">
+        <label>Rating</label>
+        <select id="rating-${hotel.id}">
+          <option value="5">★★★★★ (5)</option>
+          <option value="4">★★★★☆ (4)</option>
+          <option value="3">★★★☆☆ (3)</option>
+          <option value="2">★★☆☆☆ (2)</option>
+          <option value="1">★☆☆☆☆ (1)</option>
+        </select>
+        <label>Review</label>
+        <textarea id="text-${hotel.id}" rows="2" placeholder="Apna anubhav likho..."></textarea>
+        <button style="margin-top:10px;" onclick="submitReview('${hotel.id}')">Submit Karo</button>
+        <div class="status" id="status-${hotel.id}"></div>
+      </div>
+      <div class="review-list" id="reviews-${hotel.id}">
+        ${reviews.length ? reviews.map(r=>`<div class="review"><b>${r.name}</b> — ${starString(r.rating)}<br>${r.text}</div>`).join("") : '<div style="font-size:0.85rem;color:#999;">Abhi tak koi review nahi. Pehla review aap likho!</div>'}
+      </div>
+    `;
+    listEl.appendChild(card);
+  }
+}
+
+function toggleForm(hotelId){
+  document.getElementById("form-"+hotelId).classList.toggle("open");
+}
+
+async function submitReview(hotelId){
+  const name = document.getElementById("name-"+hotelId).value.trim();
+  const rating = parseInt(document.getElementById("rating-"+hotelId).value);
+  const text = document.getElementById("text-"+hotelId).value.trim();
+  const statusEl = document.getElementById("status-"+hotelId);
+
+  if(!name || !text){
+    statusEl.textContent = "Naam aur review dono likhna zaroori hai.";
+    statusEl.style.color = "red";
+    return;
+  }
+
+  statusEl.textContent = "Save ho raha hai...";
+  statusEl.style.color = "#555";
+
+  try{
+    const reviews = await loadReviews(hotelId);
+    reviews.push({name, rating, text, date: new Date().toLocaleDateString()});
+    await saveReviews(hotelId, reviews);
+    statusEl.textContent = "Review save ho gaya!";
+    statusEl.style.color = "green";
+    await renderHotels();
+  }catch(e){
+    statusEl.textContent = "Kuch galat ho gaya, dobara try karo.";
+    statusEl.style.color = "red";
+  }
+}
+
+async function addHotel(){
+  const name = document.getElementById("newHotelName").value.trim();
+  const desc = document.getElementById("newHotelDesc").value.trim();
+  const statusEl = document.getElementById("addStatus");
+
+  if(!name){
+    statusEl.textContent = "Hotel ka naam likho.";
+    statusEl.style.color = "red";
+    return;
+  }
+
+  const hotels = await loadHotels();
+  hotels.push({id: "h"+Date.now(), name, desc: desc || "Koi description nahi diya gaya."});
+  await saveHotels(hotels);
+
+  document.getElementById("newHotelName").value = "";
+  document.getElementById("newHotelDesc").value = "";
+  statusEl.textContent = "Hotel add ho gaya!";
+  statusEl.style.color = "green";
+  await renderHotels();
+}
+
+renderHotels();
+</script>
+
+</body>
+</html>
